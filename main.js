@@ -42,6 +42,17 @@
   $("#links").innerHTML = (C.links || []).filter((l) => l.url)
     .map((l) => '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ARROW + "</a></li>").join("");
 
+  // Todos los enlaces externos (Instagram, YouTube, X, Steam...) se abren en otra pestaña
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || !/^https?:/i.test(a.getAttribute("href"))) return;
+    if (a.host === location.host) return;
+    e.preventDefault();
+    const w = window.open(a.href, "_blank");
+    if (w) w.opener = null;            // la pestaña nueva no puede tocar esta página
+    else location.href = a.href;       // si el navegador bloquea la pestaña nueva, al menos se abre aquí
+  });
+
   /* ---------- la tarjeta como objeto 3D ---------- */
   const card = $("#card"), c3d = $("#card3d"), front = $("#front"), back = $("#back");
   const shadow = $("#shadow"), hintText = $("#hintText");

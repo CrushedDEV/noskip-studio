@@ -49,8 +49,8 @@ window.NOSKIP = {
 
   links: [
     { name: "Instagram", url: "https://www.instagram.com/noskipstudios/" },
-    { name: "YouTube", url: "" },   // pendiente: pega aquí el enlace del canal
-    { name: "X", url: "" },         // pendiente: pega aquí el enlace del perfil
+    { name: "YouTube", url: "https://www.youtube.com/@noskipstudios" },
+    { name: "X", url: "https://x.com/noskipstudios" },
   ],
 
   // Ficha que se descarga con "Guardar contacto"
