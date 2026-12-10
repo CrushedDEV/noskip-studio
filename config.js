@@ -27,7 +27,7 @@ window.NOSKIP = {
     {
       name: "Studio With Friends",
       status: "En desarrollo",
-      text: "Monta tu banda con amigos y sube al escenario.",   // provisional, cámbialo si quieres
+      text: "Graba, produce y haz el ridículo con tus amigos.",
       genre: "Música · Con amigos",   // provisional
       color: "#2e5cff",
       cover: "assets/games/studio-with-friends.webp",
@@ -36,7 +36,7 @@ window.NOSKIP = {
     {
       name: "NightShift",
       status: "En desarrollo",
-      text: "Un turno de noche en el museo. No todo lo que cuelga de las paredes se queda quieto.",   // provisional, cámbialo si quieres
+      text: "Una noche en un museo vacío. O eso crees.",
       genre: "Terror",
       color: "#ff2b5c",
       cover: "assets/games/nightshift.webp",
