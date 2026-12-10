@@ -58,7 +58,7 @@ window.NOSKIP = {
     name: "NoSkip Studio",
     email: "hola@noskipstudio.com",      // CAMBIAR
     phone: "",                            // opcional, ej: "+34600000000"
-    web: "https://crusheddev.github.io/noskip-studio/",
+    web: "https://noskipstudio.com/",
     note: "Estudio de videojuegos",
   },
 };
