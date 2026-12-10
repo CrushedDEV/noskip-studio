@@ -5,7 +5,7 @@
    ============================================================ */
 
 window.NOSKIP = {
-  email: "hola@noskipstudio.com",                       // CAMBIAR
+  email: "hola@noskipstudio.com",
 
   // JUEGOS (salen bajo la tarjeta, en el orden de esta lista)
   //   name:   nombre (si lleva ":", lo de después sale como subtítulo en la portada)
@@ -21,6 +21,7 @@ window.NOSKIP = {
       text: "Nuestro proyecto principal. El juego que hemos traído al evento.",
       genre: "",
       color: "#9b1df6",
+      cover: "assets/games/kairos.webp",
       url: "",
     },
     {
@@ -29,6 +30,7 @@ window.NOSKIP = {
       text: "",                 // añade una frase de presentación
       genre: "",
       color: "#2e5cff",
+      cover: "assets/games/studio-with-friends.webp",
       url: "",
     },
     {
@@ -37,6 +39,7 @@ window.NOSKIP = {
       text: "",                 // añade una frase de presentación
       genre: "Terror",
       color: "#ff2b5c",
+      cover: "assets/games/nightshift.webp",
       url: "",
     },
   ],
@@ -56,7 +59,7 @@ window.NOSKIP = {
   // Ficha que se descarga con "Guardar contacto"
   contactCard: {
     name: "NoSkip Studio",
-    email: "hola@noskipstudio.com",      // CAMBIAR
+    email: "hola@noskipstudio.com",
     phone: "",                            // opcional, ej: "+34600000000"
     web: "https://noskipstudio.com/",
     note: "Estudio de videojuegos",

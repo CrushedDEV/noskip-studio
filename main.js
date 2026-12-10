@@ -14,10 +14,10 @@
     const sub = rest.join(":").trim();
     const color = g.color || ["#9b1df6", "#ff2bd6", "#2e5cff"][i % 3];
     const cover = g.cover
-      ? '<img src="' + esc(g.cover) + '" alt="">'
+      ? '<img src="' + esc(g.cover) + '" alt="" decoding="async">'
       : '<span class="g-title">' + esc(main.trim()) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>";
     return '<article class="slot g-slot" data-i="' + (i + 1) + '" aria-label="' + esc(g.name) + '">' +
-      '<div class="g-card" style="--c:' + esc(color) + '">' +
+      '<div class="g-card' + (g.cover ? " has-cover" : "") + '" style="--c:' + esc(color) + '">' +
         '<div class="g-cover">' + cover + '<span class="g-num">' + String(i + 1).padStart(2, "0") + "/" + String(games.length).padStart(2, "0") + "</span></div>" +
         '<div class="g-body">' +
           '<p class="g-status">' + esc(g.status || "En desarrollo") + "</p>" +
