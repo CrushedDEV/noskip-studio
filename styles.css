@@ -410,14 +410,15 @@ html.desk .save { width: var(--wd); }
 .g-card.has-cover .g-status { color: #fff; }
 .g-card.has-cover .g-status::before { background: var(--c); box-shadow: 0 0 10px var(--c); }
 
-/* ---------- reborde de las cartas de juego (marco interior del color del juego) ---------- */
-.g-card { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.2), 0 24px 40px -22px rgba(0,0,0,.9); }
-.g-card::before {
-  content: ""; position: absolute; inset: 7px; z-index: 3; pointer-events: none;
-  border-radius: calc(var(--radius) - 6px);
-  border: 1px solid color-mix(in srgb, var(--c) 70%, white 30%);
-  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--c) 80%, transparent), inset 0 0 14px -6px color-mix(in srgb, var(--c) 80%, transparent);
-  opacity: .75;
+/* ---------- reborde de las cartas de juego: marco alrededor, la imagen queda dentro ---------- */
+.g-card {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 38%, #1b1a20) 0%, #141317 45%, color-mix(in srgb, var(--c) 22%, #101013) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.22), 0 24px 40px -22px rgba(0,0,0,.9);
 }
-html.desk .g-slot .g-card { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.2), 0 30px 50px -22px rgba(0,0,0,.95); }
-.g-card.has-cover .g-num { top: 20px; right: 22px; }
+.g-card.has-cover .g-cover {
+  inset: 9px; border-radius: calc(var(--radius) - 8px); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.g-card.has-cover .g-body { padding: 16px 26px 28px; }
+.g-card.has-cover .g-num { top: 22px; right: 24px; }
+html.desk .g-slot .g-card { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.22), 0 30px 50px -22px rgba(0,0,0,.95); }
