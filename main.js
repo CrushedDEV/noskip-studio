@@ -32,6 +32,10 @@
   }).join(""));
 
   /* ---------- contenido del reverso ---------- */
+  $("#bGames").innerHTML = games.map((g, i) =>
+    '<li style="--c:' + esc(g.color || ["#9b1df6", "#2e5cff", "#ff2b5c"][i % 3]) + '"><i></i>' + esc(g.name) +
+    (g.genre ? "<small>" + esc(g.genre) + "</small>" : "") + "</li>").join("");
+  if (!games.length) $(".b-games").remove();
   // Equipo en una línea discreta: "Oihan — Game Designer & Developer · ..."
   $("#credits").innerHTML = (C.team || [])
     .map((p) => "<span><b>" + esc(p.name) + "</b>" + (p.role ? " — " + esc(p.role) : "") + "</span>").join(" &nbsp;·&nbsp; ");
