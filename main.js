@@ -358,7 +358,27 @@
 
   /* ---------- guardar contacto (vCard) ---------- */
   const btn = $("#save"), label = $("#saveText");
+  const saveLabel = () => (root.classList.contains("desk") && C.email ? "Copiar email" : "Guardar contacto");
+  label.textContent = saveLabel();
+  deskMQ.addEventListener("change", () => { label.textContent = saveLabel(); });
+
+  // En ordenador no tiene sentido descargar un archivo de contacto: se copia el email
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText(C.email); }
+    catch (e) {
+      const t = document.createElement("textarea");
+      t.value = C.email; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      t.remove();
+    }
+    btn.classList.add("done");
+    label.textContent = "Email copiado ✓";
+    setTimeout(() => { btn.classList.remove("done"); label.textContent = saveLabel(); }, 2400);
+  }
+
   btn.addEventListener("click", () => {
+    if (root.classList.contains("desk") && C.email) { copyEmail(); return; }
     const c = C.contactCard || {};
     const name = c.name || "NoSkip Studio";
     const vcf = [
@@ -382,7 +402,7 @@
 
     btn.classList.add("done");
     label.textContent = "Contacto guardado";
-    setTimeout(() => { btn.classList.remove("done"); label.textContent = "Guardar contacto"; }, 2400);
+    setTimeout(() => { btn.classList.remove("done"); label.textContent = saveLabel(); }, 2400);
   });
 
   /* ---------- intro: el logo se monta y la pantalla se convierte en la tarjeta ---------- */
