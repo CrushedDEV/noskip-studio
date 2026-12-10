@@ -31,56 +31,9 @@
       "</div></article>";
   }).join(""));
 
-  /* ---------- panel de ordenador: índice de juegos, contacto y equipo ---------- */
-  $("#pGames").innerHTML = games.map((g, i) => {
-    const [main, ...rest] = g.name.split(":");
-    const sub = rest.join(":").trim();
-    const color = g.color || ["#9b1df6", "#ff2bd6", "#2e5cff"][i % 3];
-    const tag = g.url ? "a" : "div";
-    const href = g.url ? ' href="' + esc(g.url) + '" target="_blank" rel="noopener"' : ' tabindex="0"';
-    return "<li><" + tag + ' class="p-game" data-g="' + i + '" style="--c:' + esc(color) + '"' + href + ">" +
-      '<span class="p-num">' + String(i + 1).padStart(2, "0") + "</span>" +
-      '<span class="p-name">' + esc(main.trim()) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" +
-      '<span class="p-meta"><i></i>' + esc(g.status || "En desarrollo") + (g.genre ? " · " + esc(g.genre) : "") + "</span>" +
-      "</" + tag + "></li>";
-  }).join("");
-  if (C.email) { $("#pMail").textContent = C.email; $("#pMail").href = "mailto:" + C.email; } else $("#pMail").remove();
-  $("#pLinks").innerHTML = (C.links || []).filter((l) => l.url)
-    .map((l) => '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ARROW + "</a></li>").join("");
-
-  // Portada del juego que sigue al ratón por el índice
-  const preview = $("#preview");
-  const PV = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
-  function pvLoop() {
-    PV.x += (PV.tx - PV.x) * 0.18;
-    PV.y += (PV.ty - PV.y) * 0.18;
-    const tilt = Math.max(-8, Math.min(8, (PV.tx - PV.x) * 0.08));
-    preview.style.transform = "translate3d(" + PV.x.toFixed(1) + "px," + PV.y.toFixed(1) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
-    PV.raf = preview.classList.contains("on") || Math.abs(PV.tx - PV.x) > 0.5 ? requestAnimationFrame(pvLoop) : 0;
-  }
-  document.querySelectorAll(".p-game").forEach((el) => {
-    const g = games[+el.dataset.g];
-    const [main, ...rest] = g.name.split(":");
-    const sub = rest.join(":").trim();
-    const cover = g.cover ? '<img src="' + esc(g.cover) + '" alt="">'
-      : '<span class="g-title">' + esc(main.trim()) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>";
-    const html = '<div class="g-cover">' + cover + '</div><p class="pv-text">' + esc(g.text || "") + "</p>";
-    el.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse") return;
-      preview.innerHTML = html;
-      preview.style.setProperty("--c", el.style.getPropertyValue("--c"));
-      PV.tx = e.clientX + 26; PV.ty = e.clientY - preview.offsetHeight - 26;
-      if (!preview.classList.contains("on") && !PV.raf) { PV.x = PV.tx; PV.y = PV.ty + 20; }
-      preview.classList.add("on");
-      if (!PV.raf) PV.raf = requestAnimationFrame(pvLoop);
-    });
-    el.addEventListener("pointermove", (e) => { PV.tx = e.clientX + 26; PV.ty = e.clientY - preview.offsetHeight - 26; });
-    el.addEventListener("pointerleave", () => preview.classList.remove("on"));
-  });
-
   /* ---------- contenido del reverso ---------- */
   // Equipo en una línea discreta: "Oihan — Game Designer & Developer · ..."
-  $("#pCredits").innerHTML = $("#credits").innerHTML = (C.team || [])
+  $("#credits").innerHTML = (C.team || [])
     .map((p) => "<span><b>" + esc(p.name) + "</b>" + (p.role ? " — " + esc(p.role) : "") + "</span>").join(" &nbsp;·&nbsp; ");
   if (C.email) {
     $("#mail").textContent = C.email;
@@ -159,7 +112,9 @@
 
   function updateHint() {
     if (root.classList.contains("desk")) {
-      hintText.textContent = "Arrastra la tarjeta para girarla";
+      hintText.textContent = foc < 0 ? "Haz clic en una carta para verla de cerca"
+        : foc === 0 ? (facingBack ? "Arrástrala o haz clic para volver" : "Arrástrala o haz clic para girarla")
+        : "Haz clic fuera para volver a la mano";
       return;
     }
     hintText.textContent = cur > 0
@@ -253,7 +208,10 @@
       return;
     }
     // toque sin arrastrar: girar (salvo en enlaces y botones)
-    if (e.type === "pointerup" && !start.target.closest("a, button:not(.hit)")) flip();
+    if (e.type === "pointerup" && !start.target.closest("a, button:not(.hit)")) {
+      if (root.classList.contains("desk") && foc !== 0) { focus(0); return; }
+      flip();
+    }
   }
   card.addEventListener("pointerup", release);
   card.addEventListener("pointercancel", release);
@@ -271,21 +229,53 @@
   const dotEls = [...dots.children];
   if (last === 0) $("#deckNav").remove();
 
-  // En ordenador la baraja se extiende en fila: todas las cartas a la vista
+  // En ordenador: las cartas en abanico, como una mano de cartas sobre la mesa
   const deskMQ = matchMedia("(min-width: 1000px) and (hover: hover) and (pointer: fine)");
   const isDesk = () => deskMQ.matches && last > 0;
+  function fan() {
+    const n = slots.length, mid = (n - 1) / 2, W = deck.offsetWidth / 3.3;
+    const intro = root.classList.contains("is-intro");
+    slots.forEach((s, i) => {
+      const k = i - mid;
+      let t, z = 10 + i, dim = 0;
+      if (intro) { t = "none"; z = i === 0 ? 60 : 10 + i; }        // durante la intro, todas apiladas en el centro (luego se reparten)
+      else if (foc === i) { t = "translate3d(0,-2%,0) scale(1.22)"; z = 80; }
+      else {
+        const spread = foc >= 0 ? 1.18 : 1;                          // si hay una carta delante, las demás se apartan
+        const x = k * W * 0.78 * spread, ang = k * 8 * spread, y = k * k * 14 + (foc >= 0 ? 40 : 0);
+        const lift = hov === i && foc < 0 ? -44 : 0;
+        t = "translate3d(" + x.toFixed(1) + "px," + (y + lift) + "px,0) rotate(" + ang.toFixed(2) + "deg)" + (hov === i && foc < 0 ? " scale(1.04)" : "");
+        if (hov === i && foc < 0) z = 70;
+        if (foc >= 0) dim = 0.5;
+      }
+      s.style.transform = t;
+      s.style.opacity = "";
+      s.style.zIndex = z;
+      s.style.setProperty("--dim", dim);
+      s.inert = false;
+    });
+    updateHint();
+  }
+  let foc = -1, hov = -1;
+  function focus(i) { foc = i; fan(); }
+  slots.forEach((s, i) => {
+    s.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && isDesk()) { hov = i; fan(); } });
+    s.addEventListener("pointerleave", (e) => { if (isDesk() && hov === i) { hov = -1; fan(); } });
+    // clic en una carta de juego: al centro (o de vuelta a la mano)
+    if (i > 0) s.addEventListener("click", (e) => {
+      if (!isDesk() || e.target.closest("a")) return;
+      focus(foc === i ? -1 : i);
+    });
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (isDesk() && foc >= 0 && !e.target.closest(".slot")) focus(-1);
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && isDesk() && foc >= 0) focus(-1); });
+
   function layout() {
     root.classList.toggle("desk", isDesk());
-    if (isDesk()) {
-      cur = 0;
-      slots.forEach((s) => {
-        s.style.transform = ""; s.style.opacity = ""; s.style.zIndex = "";
-        s.style.setProperty("--dim", 0);
-        s.inert = false;
-      });
-      updateHint();
-      return;
-    }
+    if (isDesk()) { cur = 0; fan(); return; }
+    foc = -1; hov = -1;
     const H = deck.offsetHeight;
     slots.forEach((s, i) => {
       const p = i - cur;
@@ -520,8 +510,7 @@
     const t5 = 2550;
     run(logo, [{ transform: big }, { transform: home }], { duration: 1050, delay: t5, easing: IN_OUT });
 
-    const rest = [$(".front-foot"), $("#shadow"), $("#deckNav"), $("#hint"), $("#save"), $("#marks"),
-      root.classList.contains("desk") ? $("#panel") : null].filter(Boolean);
+    const rest = [$(".front-foot"), $("#shadow"), $("#deckNav"), $("#hint"), $("#save"), $("#marks")].filter(Boolean);
     rest.forEach((el, i) =>
       run(el, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
         { duration: 700, delay: t5 + 900 + i * 90, easing: OUT })
@@ -562,6 +551,7 @@
       ring.remove();
       flash.remove();
       startMotion();
+      layout();
     }
   }
 })();
