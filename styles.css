@@ -346,3 +346,28 @@ html.enter .hint, html.enter .save, html.enter .deck-nav { animation: fade-in .7
   .fluid i { animation: none; }
   .holo { display: none; }
 }
+
+/* ---------- ordenador: la baraja se extiende en fila ---------- */
+html.desk {
+  --wd: min(270px, calc((100vw - 260px) / 4.15), calc((100vh - 250px) * .647 / 1.12));
+}
+html.desk .deck {
+  width: auto; aspect-ratio: auto;
+  display: flex; align-items: center; gap: 28px;
+}
+html.desk .slot {
+  position: relative; inset: auto; flex: none;
+  width: var(--wd); aspect-ratio: 55 / 85;
+}
+/* la tarjeta del estudio, algo más grande y separada de los juegos */
+html.desk .slot[data-i="0"] { width: calc(var(--wd) * 1.12); margin-right: 28px; }
+html.desk .marks, html.desk .deck-nav { display: none; }
+html.desk .g-card { transition: transform .45s var(--out), box-shadow .45s var(--out); cursor: default; }
+html.desk .g-slot:hover .g-card {
+  transform: translateY(-10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.12), 0 34px 50px -24px rgba(0,0,0,.95), 0 0 40px -12px var(--c);
+}
+html.desk .g-title { font-size: calc(var(--wd) * .13); }
+html.desk .g-title small { font-size: 11px; }
+html.desk .hint { margin-top: 36px; }
+html.desk .save { width: auto; padding: 0 44px; }

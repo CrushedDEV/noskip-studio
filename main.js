@@ -111,6 +111,10 @@
   }
 
   function updateHint() {
+    if (root.classList.contains("desk")) {
+      hintText.textContent = "Arrastra la tarjeta para girarla";
+      return;
+    }
     hintText.textContent = cur > 0
       ? (games.length > 1 ? "Desliza para ver otro juego" : "Desliza para volver")
       : facingBack ? "Arrástrala o tócala para volver" : "Arrástrala o tócala para girarla";
@@ -220,7 +224,21 @@
   const dotEls = [...dots.children];
   if (last === 0) $("#deckNav").remove();
 
+  // En ordenador la baraja se extiende en fila: todas las cartas a la vista
+  const deskMQ = matchMedia("(min-width: 1000px) and (hover: hover) and (pointer: fine)");
+  const isDesk = () => deskMQ.matches && last > 0;
   function layout() {
+    root.classList.toggle("desk", isDesk());
+    if (isDesk()) {
+      cur = 0;
+      slots.forEach((s) => {
+        s.style.transform = ""; s.style.opacity = ""; s.style.zIndex = "";
+        s.style.setProperty("--dim", 0);
+        s.inert = false;
+      });
+      updateHint();
+      return;
+    }
     const H = deck.offsetHeight;
     slots.forEach((s, i) => {
       const p = i - cur;
@@ -245,6 +263,7 @@
     updateHint();
   }
   function go(i) {
+    if (isDesk()) return;
     const n = Math.max(0, Math.min(last, i));
     if (n === cur) { layout(); return; }
     cur = n;
@@ -260,6 +279,7 @@
     if (e.key === "ArrowLeft") go(cur - 1);
   });
   addEventListener("resize", layout);
+  deskMQ.addEventListener("change", () => { layout(); startMotion(); });
 
   // Deslizar las cartas de juego con el dedo (la del estudio se gira, no se desliza)
   let sw = null;

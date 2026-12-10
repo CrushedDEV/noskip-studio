@@ -48,12 +48,9 @@ window.NOSKIP = {
   ],
 
   links: [
-    { name: "Steam", url: "https://store.steampowered.com" },  // CAMBIAR
-    { name: "itch.io", url: "https://itch.io" },               // CAMBIAR
-    { name: "Discord", url: "https://discord.com" },           // CAMBIAR
-    { name: "Instagram", url: "https://instagram.com" },       // CAMBIAR
-    { name: "TikTok", url: "https://tiktok.com" },             // CAMBIAR
-    { name: "YouTube", url: "https://youtube.com" },           // CAMBIAR
+    { name: "Instagram", url: "https://www.instagram.com/noskipstudios/" },
+    { name: "YouTube", url: "" },   // pendiente: pega aquí el enlace del canal
+    { name: "X", url: "" },         // pendiente: pega aquí el enlace del perfil
   ],
 
   // Ficha que se descarga con "Guardar contacto"
@@ -61,7 +58,7 @@ window.NOSKIP = {
     name: "NoSkip Studio",
     email: "hola@noskipstudio.com",      // CAMBIAR
     phone: "",                            // opcional, ej: "+34600000000"
-    web: "https://noskipstudio.com",      // CAMBIAR
+    web: "https://crusheddev.github.io/noskip-studio/",
     note: "Estudio de videojuegos",
   },
 };
