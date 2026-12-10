@@ -111,8 +111,10 @@
   }
 
   function updateHint() {
+    const cue = $("#cueText");
+    if (cue) cue.textContent = root.classList.contains("desk") ? "Haz clic para darle la vuelta" : "Toca para darle la vuelta";
     if (root.classList.contains("desk")) {
-      hintText.textContent = foc < 0 ? "Haz clic en una carta para verla de cerca"
+      hintText.textContent = foc < 0 ? "Haz clic en una carta para verla de cerca o arrástrala para girarla"
         : foc === 0 ? (facingBack ? "Arrástrala o haz clic para volver" : "Arrástrala o haz clic para girarla")
         : "Haz clic fuera para volver a la mano";
       return;
@@ -209,7 +211,8 @@
     }
     // toque sin arrastrar: girar (salvo en enlaces y botones)
     if (e.type === "pointerup" && !start.target.closest("a, button:not(.hit)")) {
-      if (root.classList.contains("desk") && foc !== 0) { focus(0); return; }
+      // en ordenador, un solo clic: la tarjeta viene al centro y se da la vuelta a la vez
+      if (root.classList.contains("desk") && foc !== 0) focus(0);
       flip();
     }
   }
