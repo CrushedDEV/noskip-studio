@@ -19,7 +19,7 @@ window.NOSKIP = {
       name: "KAIROS: The Last Runner",
       status: "En desarrollo",
       text: "Nuestro proyecto principal. El juego que hemos traído al evento.",
-      genre: "",
+      genre: "Parkour",
       color: "#9b1df6",
       cover: "assets/games/kairos.webp",
       url: "",
@@ -27,8 +27,8 @@ window.NOSKIP = {
     {
       name: "Studio With Friends",
       status: "En desarrollo",
-      text: "",                 // añade una frase de presentación
-      genre: "",
+      text: "Monta tu banda con amigos y sube al escenario.",   // provisional, cámbialo si quieres
+      genre: "Música · Con amigos",   // provisional
       color: "#2e5cff",
       cover: "assets/games/studio-with-friends.webp",
       url: "",
@@ -36,7 +36,7 @@ window.NOSKIP = {
     {
       name: "NightShift",
       status: "En desarrollo",
-      text: "",                 // añade una frase de presentación
+      text: "Un turno de noche en el museo. No todo lo que cuelga de las paredes se queda quieto.",   // provisional, cámbialo si quieres
       genre: "Terror",
       color: "#ff2b5c",
       cover: "assets/games/nightshift.webp",
